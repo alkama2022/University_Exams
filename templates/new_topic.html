@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Add New Topic | My Notes App{% endblock title %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h4>Add a New Topic</h4>
+      </div>
+      <div class="card-body">
+        <form action="{% url 'new_topic' %}" method='POST'>
+          {% csrf_token %}
+          <div class="mb-3">
+            {{ form.text.label_tag }}
+            {{ form.text }}
+            {% if form.text.errors %}
+              <div class="text-danger">{{ form.text.errors }}</div>
+            {% endif %}
+          </div>
+          <button type="submit" class="btn btn-primary">Add Topic</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

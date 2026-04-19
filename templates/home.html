@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Home | My Notes App{% endblock title %}
+{% block content %}
+<div class="hero-section bg-primary text-white py-5 mb-4">
+  <div class="container text-center">
+    <h1 class="display-4">Welcome to MyNotes</h1>
+    <p class="lead">Organize your learning journey with topics and entries. Keep track of what you've learned!</p>
+    <a class="btn btn-light btn-lg me-2" href="{% url 'topics' %}">View All Topics</a>
+    <a class="btn btn-outline-light btn-lg" href="{% url 'new_topic' %}">Add New Topic</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-8">
+    <h3>Recent Topics</h3>
+    {% if recent_topics %}
+      <div class="row g-3">
+        {% for topic in recent_topics %}
+          <div class="col-md-6">
+            <div class="card card-topic">
+              <div class="card-body">
+                <h5 class="card-title">{{ topic }}</h5>
+                <p class="card-text text-dark-gold">Added: {{ topic.date_added|date:'M d, Y' }}</p>
+                <a class="btn btn-primary btn-sm" href="{% url 'topic' topic.id %}">View Entries</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info">No topics yet. <a href="{% url 'new_topic' %}">Create your first topic!</a></div>
+    {% endif %}
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5>Quick Actions</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><a href="{% url 'topics' %}">Browse Topics</a></li>
+          <li class="list-group-item"><a href="{% url 'new_topic' %}">Add Topic</a></li>
+          <li class="list-group-item"><a href="{% url 'register' %}">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

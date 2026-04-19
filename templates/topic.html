@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ topic }} | My Notes App{% endblock title %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>{{ topic }}</h2>
+  <a class="btn btn-success" href="{% url 'new_entry' topic.id %}">Add New Entry</a>
+</div>
+<div class="row g-3">
+  {% for entry in entries %}
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <small class="text-dark-gold">{{ entry.date_added|date:'M d, Y H:i' }}</small>
+            <a class="btn btn-outline-secondary btn-sm" href="{% url 'edit_entry' entry.id %}">Edit</a>
+          </div>
+          <p class="card-text">{{ entry.text|linebreaks }}</p>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">There are no entries for this topic yet.</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock content %}

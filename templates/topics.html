@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Topics | My Notes App{% endblock title %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Topics</h2>
+  <a class="btn btn-success" href="{% url 'new_topic' %}">Add New Topic</a>
+</div>
+<div class="row g-3">
+  {% for topic in topics %}
+    <div class="col-md-6">
+      <div class="card card-topic">
+        <div class="card-body">
+          <h5 class="card-title">{{ topic }}</h5>
+          <p class="card-text text-dark-gold">Added: {{ topic.date_added|date:'M d, Y H:i' }}</p>
+          <a class="btn btn-primary btn-sm" href="{% url 'topic' topic.id %}">Read More</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">No topics have been added yet.</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock content %}
